@@ -327,7 +327,7 @@ const toOscArgument = (arg: OscArgWithType): ArrayBuffer => {
       return ret.buffer;
     }
     case "color": {
-      const ret = new DataView(new ArrayBuffer(4 * 4));
+      const ret = new DataView(new ArrayBuffer(4));
       ret.setUint8(0, arg.value.red);
       ret.setUint8(1, arg.value.green);
       ret.setUint8(2, arg.value.blue);

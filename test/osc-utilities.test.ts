@@ -1214,6 +1214,22 @@ test("Roundtrip color works", () => {
   ]);
 });
 
+test("Color occupies four bytes and preserves the following argument", () => {
+  const args: osc.OscArgWithType[] = [
+    { type: "color", value: { red: 1, green: 2, blue: 3, alpha: 4 } },
+    { type: "integer", value: 5 },
+  ];
+  const buffer = osc.toOscMessage({ address: "/m", args });
+
+  assert.deepStrictEqual(osc.fromOscMessage(buffer).args, args);
+  assert.strictEqual(
+    Buffer.from(buffer.buffer, buffer.byteOffset, buffer.byteLength).toString(
+      "hex"
+    ),
+    "2f6d00002c7269000102030400000005"
+  );
+});
+
 test("Roundtrip bigint works", () => {
   roundTripMessage([1234567891234n]);
 });
